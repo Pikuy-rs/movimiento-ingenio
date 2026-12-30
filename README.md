@@ -1,17 +1,18 @@
-# Landing — Acta Tecnológica Federal v0.1 (Tucumán / UTN-FRT)
+# Movimiento Ingenio — Landing & Acta del Ingenio v0.1
 
-Landing page mobile-first, costo $0, conectada a Google Sheets + Google Apps Script con entrega inmediata en pantalla y motor de referidos por WhatsApp (`?ref=CODIGO`).
+Landing page mobile-first, costo $0, conectada a Google Sheets + Google Apps Script con entrega inmediata del Kit de Bienvenida y motor de referidos (`?ref=CODIGO`).
 
-## Archivos incluidos
-- `index.html`: Landing completa (Hero, 3 ejes, Libro de Actas Abierto + Modal, Formulario con normalización de WhatsApp argentino y Pantalla de Gracias con referidos).
-- `Code.gs`: Código del backend para pegar en **Extensiones > Apps Script** dentro de tu Google Sheet.
+## Estructura del repositorio
+- `index.html`: Landing completa de **Movimiento Ingenio** (Hero, 3 ejes, **Acta del Ingenio — Libro abierto** + Modal, Formulario con selección de canal WhatsApp/Email y Pantalla de Gracias con referidos).
+- `assets/logo-ingenio.png`: Logotipo transparente optimizado para el header sobre fondo oscuro.
+- `assets/favicon-ingenio.png`: Sello circular de la chimenea para favicon y footer.
+- `assets/og-ingenio.png`: Imagen Open Graph (`1200x630`) para vista previa en WhatsApp y redes.
+- `Code.gs`: Backend de referencia para **Extensiones > Apps Script** en la planilla `Base de Registros — Movimiento Ingenio v0.1`.
 
 ## Configuración rápida
-1. Abrí tu Google Sheet **Base de Registros — Acta Tecnológica Federal v0.1**.
-2. Pegá `Code.gs` en **Extensiones > Apps Script** e implementalo como **Aplicación web** (Ejecutar como: *Yo* / Quién tiene acceso: *Cualquier persona*).
-3. Copiá la URL terminada en `/exec` y pegala en `CONFIG.APPS_SCRIPT_URL` dentro de `index.html`.
-4. Editá las variables del bloque `CONFIG` en `index.html` (`MOVEMENT_NAME`, `GENTILICIO_BASE`, `GENTILICIO_ACCION`, `ALIAS_PREFIX`, `DOMAIN_URL`, `KIT_URL`, `ACTA_TEXT`) y actualizá la pestaña `Config` del Sheet para que el prefijo coincida.
-5. Subí `index.html` a GitHub y activá **Settings > Pages**.
+1. Abrí `index.html` y completá `CONFIG.APPS_SCRIPT_URL` y `CONFIG.KIT_URL`.
+2. Si el repositorio se llama distinto a `movimiento-ingenio`, actualizá la URL de `og:image` y `twitter:image` en el `<head>` de `index.html`.
+3. Subí `index.html`, `README.md` y la carpeta `assets/` a GitHub y verificá **Settings > Pages**.
 
 ## Prueba rápida local (sin backend)
-Abrí `index.html?demo=1&ref=PF-1` en tu navegador para previsualizar el flujo completo y la pantalla de gracias.
+Abrí `index.html?demo=1&ref=ING-1` en tu navegador para previsualizar el flujo completo y la pantalla de gracias.
