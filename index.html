@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[NOMBRE DEL MOVIMIENTO] — Acta Tecnológica Federal v0.1</title>
-  <meta name="description" content="Borrador abierto del Acta Tecnológica Federal v0.1 desde Tucumán (UTN-FRT). Industrialización nacional, universidad al servicio del pueblo y soberanía tecnológica." />
+  <title>MOVIMIENTO INGENIO — Tucumán · UTN-FRT</title>
+  <meta name="description" content="Movimiento Ingenio: problema argentino, solución argentina. Sin carnet partidario, primero se mide, después se ejecuta y recién después se comunica." />
 
   <!-- Open Graph (vista previa limpia al compartir por WhatsApp) -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="¿Diseñamos tecnología desde Tucumán o la buscamos afuera?" />
-  <meta property="og:description" content="Sumate al borrador abierto del Acta Tecnológica Federal v0.1 y descargá el Kit de Bienvenida al instante." />
+  <meta property="og:description" content="Sumate al Movimiento Ingenio. Problema argentino, solución argentina. Sin carnet partidario ni declamaciones vacías." />
   <meta property="og:locale" content="es_AR" />
 
   <!-- Google Fonts: Cormorant Garamond (editorial serif) + Inter (UI) + JetBrains Mono (datos técnicos) -->
@@ -86,12 +86,12 @@
   <script>
     const CONFIG = {
       // 0. Variables de marca
-      MOVEMENT_NAME: "[NOMBRE DEL MOVIMIENTO]",
+      MOVEMENT_NAME: "MOVIMIENTO INGENIO",
       GENTILICIO_BASE: "[GENTILICIO]",                 // ej. "Federal"
       GENTILICIO_ACCION: "[GENTILICIO EN ACCIÓN]",     // ej. "Federal en Acción"
-      ALIAS_PREFIX: "[PREFIJO]",                       // ej. "PF" (debe coincidir con la pestaña Config de Google Sheets)
-      DOMAIN_URL: "https://[dominio]",                 // ej. "https://tuusuario.github.io/movimiento-federal" (si queda con [dominio], usa la URL actual automáticamente)
-      KIT_URL: "[URL_DESCARGA_KIT_NIVEL_0]",           // ej. link a Google Drive / PDF del Kit de Bienvenida Nivel 0
+      ALIAS_PREFIX: "ING",                             // ej. "ING" (debe coincidir con la pestaña Config de Google Sheets)
+      DOMAIN_URL: "https://[dominio]",                 // si queda con [dominio], usa la URL actual automáticamente
+      KIT_URL: "[URL_DESCARGA_KIT_NIVEL_0]",           // link a Google Drive / PDF del Kit de Bienvenida Nivel 0
 
       // URL de tu Web App de Google Apps Script (termina en /exec)
       APPS_SCRIPT_URL: "[URL_WEB_APP_APPS_SCRIPT]",
@@ -103,27 +103,25 @@
       ACTA_TEXT: `[PEGAR AQUÍ EL BORRADOR v0.1 DEL ACTA TECNOLÓGICA FEDERAL]
 
 ---
-BORRADOR ABIERTO v0.1 — TUCUMÁN (UTN-FRT)
+BORRADOR ABIERTO v0.1 — MOVIMIENTO INGENIO (TUCUMÁN · UTN-FRT)
 
-Este documento nace como un libro de actas físico para discutir y anotar a mano en mesas, talleres y encuentros, y se espeja en formato abierto para recibir aportes verificables antes de cerrar la versión v1.0.
+Este documento nace como un libro de actas físico para firmar, corregir y anotar a mano en mesas presenciales, talleres y encuentros. Lo abrimos en red para que cualquier persona con vocación de construir pueda aportar antes de cerrar la versión v1.0.
 
 COMPROMISOS BASE EN DISCUSIÓN:
-1. Medir antes de prometer: toda propuesta se apoya en datos oficiales verificables y métricas públicas de avance.
-2. Industrialización en origen: vincular ingeniería pública con eficiencia energética, automatización, economía del conocimiento y economía circular en cadenas productivas reales.
-3. Universidad con contrato de vuelta: defender la educación pública y gratuita exigiendo calidad real, horarios para quien trabaja y vinculación territorial concreta.
-4. Soberanía territorial y tecnológica: visibilizar la Argentina bicontinental (Ley 26.651), impulsar infraestructura propia de telemetría (radio/LoRa) y ciberseguridad en infraestructuras críticas.
-5. Construcción abierta sin carnet partidario: los aportes digitales y las notas manuscritas del libro físico se consolidan en la redacción colectiva de la v1.0.`
+1. Medir antes de prometer: toda propuesta se apoya en datos oficiales verificables y metas auditables.
+2. Valor agregado en origen: vincular ingeniería, pymes, industria, economía del conocimiento y economía circular con proyección exportadora.
+3. Universidad al servicio del pueblo: defender la gratuidad exigiendo rigor, extensión territorial, formación laboral y uso responsable de la tecnología.
+4. Soberanía territorial y tecnológica: visibilizar el territorio bicontinental, impulsar infraestructura propia y proteger datos e infraestructuras críticas.
+5. Pacto abierto sin carnet partidario: las firmas y notas manuscritas del libro físico se integran al mismo registro que los aportes digitales para definir el Acta v1.0 y el primer piloto.`
     };
   </script>
 
-  <!-- =====================================================================
-       BARRA SUPERIOR MINIMALISTA
-       ===================================================================== -->
+  <!-- Barra superior minimalista -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-carbon/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-4xl items-center justify-between px-5 py-3.5">
       <div class="flex items-center gap-2.5">
         <span class="inline-block h-2 w-2 rounded-full bg-citrus"></span>
-        <span class="text-sm font-semibold tracking-tight text-slate-100" data-var="movementName"></span>
+        <span class="text-sm font-semibold tracking-wide text-slate-100" data-var="movementName">MOVIMIENTO INGENIO</span>
       </div>
       <div class="flex items-center gap-3">
         <span class="hidden sm:inline-block font-mono text-[11px] uppercase tracking-wider text-slate-400">
@@ -137,16 +135,14 @@ COMPROMISOS BASE EN DISCUSIÓN:
   </header>
 
   <main>
-    <!-- ===================================================================
-         1. HERO (Lectura en 5 segundos)
-         =================================================================== -->
+    <!-- 1. HERO (Enfocado en el Movimiento Ingenio) -->
     <section class="tech-grid relative overflow-hidden border-b border-slate-800/80">
       <div class="mx-auto max-w-4xl px-5 pb-16 pt-14 sm:pb-24 sm:pt-20">
         <!-- Etiqueta técnica -->
         <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-slatepanel/70 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-electric">
           <span>Norte Argentino</span>
           <span class="text-slate-600">/</span>
-          <span class="text-slate-300">Borrador Abierto v0.1</span>
+          <span class="text-slate-300">Problema argentino, solución argentina</span>
         </div>
 
         <!-- Titular principal -->
@@ -154,23 +150,23 @@ COMPROMISOS BASE EN DISCUSIÓN:
           ¿Diseñamos tecnología desde Tucumán o la buscamos afuera?
         </h1>
 
-        <!-- Bajada corta -->
+        <!-- Bajada enfocada en el Movimiento -->
         <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-          Estamos armando el borrador abierto del <strong class="font-semibold text-white">Acta Tecnológica Federal v0.1</strong> desde Tucumán (UTN-FRT), sin carnet partidario ni declamaciones vacías. Con método: primero se mide, después se ejecuta y recién después se comunica.
+          Sumate al <strong class="font-semibold text-white">Movimiento Ingenio</strong>: partimos de una convicción simple —<strong class="font-semibold text-white">problema argentino, solución argentina</strong>— para reunir a estudiantes, graduados, docentes, trabajadores y vecinos sin carnet partidario ni declamaciones vacías. Con método: <span class="text-slate-100">primero se mide, después se ejecuta y recién después se comunica.</span>
         </p>
 
         <!-- CTAs -->
         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a href="#sumarse"
              class="inline-flex items-center justify-center gap-2 rounded-md bg-citrus px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#e53e0e] focus:outline-none focus:ring-2 focus:ring-citrus focus:ring-offset-2 focus:ring-offset-carbon">
-            <span>Sumarme y descargar el Kit</span>
+            <span>Sumarme al Movimiento</span>
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
             </svg>
           </a>
           <a href="#acta"
              class="inline-flex items-center justify-center rounded-md border border-slate-700 bg-slatepanel/40 px-5 py-3.5 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:text-white">
-            Ver libro de actas v0.1
+            Conocer el Acta
           </a>
         </div>
 
@@ -182,9 +178,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
       </div>
     </section>
 
-    <!-- ===================================================================
-         2. TRES EJES EN BLOQUES LIMPIOS
-         =================================================================== -->
+    <!-- 2. TRES EJES EN BLOQUES LIMPIOS -->
     <section id="ejes" class="border-b border-slate-800/80 py-16 sm:py-20">
       <div class="mx-auto max-w-4xl px-5">
         <div class="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -216,15 +210,15 @@ COMPROMISOS BASE EN DISCUSIÓN:
             <ul class="mt-4 space-y-2 border-t border-slate-800/80 pt-4 text-xs leading-relaxed text-slate-400">
               <li class="flex gap-2">
                 <span class="text-citrus">—</span>
-                <span>Mapeo de empresas de tecnología, IoT y telecomunicaciones para vinculación y empleo.</span>
+                <span>Diagnóstico y vinculación de empresas tecnológicas, industrias y pymes para generar empleo calificado.</span>
               </li>
               <li class="flex gap-2">
                 <span class="text-citrus">—</span>
-                <span>Referencia en exportación biotecnológica real desde Tucumán (como M4Life).</span>
+                <span>Agregado de valor en origen y desarrollo de capacidades productivas con proyección exportadora.</span>
               </li>
               <li class="flex gap-2">
                 <span class="text-citrus">—</span>
-                <span>Economía circular con trazabilidad operativa en reciclaje local.</span>
+                <span>Economía circular y eficiencia energética aplicada a las cadenas productivas locales.</span>
               </li>
             </ul>
           </article>
@@ -247,15 +241,15 @@ COMPROMISOS BASE EN DISCUSIÓN:
             <ul class="mt-4 space-y-2 border-t border-slate-800/80 pt-4 text-xs leading-relaxed text-slate-400">
               <li class="flex gap-2">
                 <span class="text-citrus">—</span>
-                <span>Ciencia ciudadana: mapas abiertos de baldíos y focos de dengue.</span>
+                <span>Ciencia ciudadana y mapas abiertos para relevar y resolver problemas concretos de cada territorio.</span>
               </li>
               <li class="flex gap-2">
                 <span class="text-citrus">—</span>
-                <span>Extensión técnica, oficios para inserción laboral y reconversión ante cambios del trabajo.</span>
+                <span>Extensión técnica y formación de oficios para la inserción laboral y la reconversión del trabajo.</span>
               </li>
               <li class="flex gap-2">
                 <span class="text-citrus">—</span>
-                <span>Pilotos de IA en gestión legislativa y administrativa con revisión humana, más uso seguro de IA en menores.</span>
+                <span>Uso responsable de tecnología e inteligencia artificial en la gestión pública y en la comunidad.</span>
               </li>
             </ul>
           </article>
@@ -278,15 +272,15 @@ COMPROMISOS BASE EN DISCUSIÓN:
             <ul class="mt-4 space-y-2 border-t border-slate-800/80 pt-4 text-xs leading-relaxed text-slate-400">
               <li class="flex gap-2">
                 <span class="text-citrus">—</span>
-                <span>Acción de entrada de bajo costo: exhibición física y digital del Mapa Bicontinental (Ley 26.651).</span>
+                <span>Visibilización y defensa activa del territorio bicontinental (continental, insular, marítimo y antártico).</span>
               </li>
               <li class="flex gap-2">
                 <span class="text-citrus">—</span>
-                <span>Nodos de telemetría hídrica y climática de bajo costo (radio/LoRa) resistentes a cortes eléctricos o celulares.</span>
+                <span>Desarrollo de infraestructura tecnológica y sistemas de monitoreo propios, resilientes y de bajo costo.</span>
               </li>
               <li class="flex gap-2">
                 <span class="text-citrus">—</span>
-                <span>Ciberseguridad aplicada a infraestructuras críticas locales.</span>
+                <span>Ciberseguridad y protección de datos e infraestructuras críticas locales y nacionales.</span>
               </li>
             </ul>
           </article>
@@ -294,16 +288,14 @@ COMPROMISOS BASE EN DISCUSIÓN:
       </div>
     </section>
 
-    <!-- ===================================================================
-         3. LIBRO DE ACTAS ABIERTO — ACTA TECNOLÓGICA FEDERAL (BORRADOR v0.1)
-         =================================================================== -->
+    <!-- 3. DOCUMENTO VIVO / ACTA TECNOLÓGICA FEDERAL (LIBRO DE ACTAS ABIERTO) -->
     <section id="acta" class="border-b border-slate-800/80 py-16 sm:py-20">
       <div class="mx-auto max-w-4xl px-5">
         <div class="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-citrus">Documento vivo · Registro abierto</p>
+            <p class="font-mono text-xs uppercase tracking-widest text-citrus">Documento vivo · Pacto fundacional</p>
             <h2 class="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">
-              Acta Tecnológica Federal — Libro de actas abierto
+              Acta Tecnológica Federal
             </h2>
           </div>
           <span class="font-mono text-xs text-slate-400">ESTADO: BORRADOR v0.1 → v1.0</span>
@@ -325,27 +317,27 @@ COMPROMISOS BASE EN DISCUSIÓN:
                 </div>
 
                 <h3 class="mt-5 font-serif text-2xl font-bold leading-tight text-ink sm:text-3xl">
-                  Nace en papel, se abre en red
+                  Un pacto de trabajo que nace en papel y se abre en red
                 </h3>
 
                 <p class="mt-4 text-sm leading-relaxed text-stone-800">
-                  Este Acta no es un documento cerrado de escritorio: nació como un <strong>libro de actas físico</strong> para firmar y anotar a mano en mesas de trabajo, talleres y reuniones presenciales.
+                  No escribimos una declaración de escritorio para archivar en un cajón: el <strong>Acta Tecnológica Federal</strong> es el pacto de trabajo abierto y verificable con el que empieza a caminar el Movimiento Ingenio.
                 </p>
 
                 <p class="mt-3 text-sm leading-relaxed text-stone-800">
-                  Lo espejamos acá para que estudiantes, graduados, docentes, trabajadores y vecinos puedan leerlo, corregirlo y sumar aportes concretos antes de pasar a la <strong>versión v1.0</strong>.
+                  Nace como un <strong>libro de actas físico</strong> sobre mesas de trabajo en Tucumán, para discutirse cara a cara, tacharse y anotarse a mano. Hoy lo abrimos en red para que cualquiera pueda firmarlo, corregirlo y sumar su oficio antes de sellar la <strong>versión v1.0</strong>.
                 </p>
 
                 <div class="mt-6 rounded border border-stone-400/60 bg-white/60 p-3.5">
                   <p class="font-mono text-[11px] uppercase tracking-wider text-stone-600">Trazabilidad híbrida</p>
                   <p class="mt-1 text-xs leading-relaxed text-stone-700">
-                    Las firmas y notas escritas a mano en los encuentros presenciales se incorporan al mismo registro general que las sumas digitales.
+                    Cada firma y corrección manuscrita en los encuentros presenciales se integra al mismo registro abierto que los aportes digitales.
                   </p>
                 </div>
               </div>
             </div>
 
-            <!-- HOJA DERECHA (FOLIO 02 — 5 COMPROMISOS) -->
+            <!-- HOJA DERECHA (FOLIO 02 — 5 COMPROMISOS BASE) -->
             <div class="acta-paper book-spine-right relative p-6 text-ink sm:p-8">
               <!-- Línea vertical de margen para anotaciones -->
               <div class="pointer-events-none absolute bottom-0 left-5 top-0 w-px bg-red-800/20 sm:left-7"></div>
@@ -359,7 +351,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
                 <ol class="mt-5 space-y-3 text-sm leading-snug text-stone-800">
                   <li class="flex gap-2.5">
                     <span class="font-mono text-xs font-semibold text-citrus">01.</span>
-                    <span><strong>Medir antes de prometer:</strong> diagnósticos con datos oficiales verificables y metas auditables.</span>
+                    <span><strong>Medir antes de prometer:</strong> toda propuesta nace de diagnósticos con datos verificables y metas auditables.</span>
                   </li>
                   <li class="flex gap-2.5">
                     <span class="font-mono text-xs font-semibold text-citrus">02.</span>
@@ -367,15 +359,15 @@ COMPROMISOS BASE EN DISCUSIÓN:
                   </li>
                   <li class="flex gap-2.5">
                     <span class="font-mono text-xs font-semibold text-citrus">03.</span>
-                    <span><strong>Universidad útil y abierta:</strong> gratuidad con rigor, extensión territorial, ciencia ciudadana y formación laboral.</span>
+                    <span><strong>Universidad al servicio del pueblo:</strong> gratuidad con rigor, extensión territorial, formación laboral y tecnología con propósito.</span>
                   </li>
                   <li class="flex gap-2.5">
                     <span class="font-mono text-xs font-semibold text-citrus">04.</span>
-                    <span><strong>Soberanía territorial y tecnológica:</strong> Mapa Bicontinental (Ley 26.651), telemetría propia (radio/LoRa) y ciberseguridad.</span>
+                    <span><strong>Soberanía territorial y tecnológica:</strong> defensa del territorio bicontinental, infraestructura propia y ciberseguridad crítica.</span>
                   </li>
                   <li class="flex gap-2.5">
                     <span class="font-mono text-xs font-semibold text-citrus">05.</span>
-                    <span><strong>Sin carnet partidario:</strong> mesa técnica abierta donde los aportes de esta etapa definen el Acta v1.0 y el primer piloto.</span>
+                    <span><strong>Construcción abierta sin carnet:</strong> el trabajo colectivo de esta etapa define el Acta v1.0 y el primer piloto a ejecutar.</span>
                   </li>
                 </ol>
 
@@ -399,18 +391,16 @@ COMPROMISOS BASE EN DISCUSIÓN:
       </div>
     </section>
 
-    <!-- ===================================================================
-         4 & 5. FORMULARIO DE REGISTRO  <-->  PANTALLA DE GRACIAS INSTANTÁNEA
-         =================================================================== -->
+    <!-- 4 y 5. Formulario de registro y pantalla de gracias instantánea -->
     <section id="sumarse" class="py-16 sm:py-24">
       <div class="mx-auto max-w-2xl px-5">
 
-        <!-- BLOQUE A: FORMULARIO -->
+        <!-- Bloque A: Formulario -->
         <div id="form-card" class="rounded-xl border border-slate-800 bg-slatepanel/60 p-6 shadow-xl sm:p-9">
           <div class="mb-7">
             <p class="font-mono text-xs uppercase tracking-widest text-citrus">Registro directo · Sin spam</p>
             <h2 class="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">
-              Sumate y descargá el Kit al instante
+              Sumate al Movimiento y bajá el Kit
             </h2>
             <p class="mt-2 text-sm text-slate-400">
               No dependemos del email: apenas confirmás, te entregamos el <strong>Kit de Bienvenida (Nivel 0)</strong> y tu link de referido acá mismo en pantalla.
@@ -424,9 +414,6 @@ COMPROMISOS BASE EN DISCUSIÓN:
           </div>
 
           <form id="join-form" novalidate class="space-y-5">
-            <!-- Campo oculto automático ?ref= -->
-            <input type="hidden" id="ref_code" name="ref_code" value="" />
-
             <!-- 1. Nombre y apellido -->
             <div>
               <label for="nombre" class="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300">
@@ -495,7 +482,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
                 rows="3"
                 required
                 maxlength="400"
-                placeholder="Ej. Horarios de cursado para quienes trabajan, baldíos sin control de dengue en el barrio, eficiencia eléctrica en pymes..."
+                placeholder="Contanos en dos líneas qué problema ves hoy en tu entorno y cómo te gustaría aportar."
                 class="w-full resize-none rounded-md border border-slate-700 bg-carbon px-3.5 py-3 text-sm text-white placeholder-slate-500 transition focus:border-citrus focus:outline-none focus:ring-1 focus:ring-citrus"
               ></textarea>
             </div>
@@ -516,6 +503,24 @@ COMPROMISOS BASE EN DISCUSIÓN:
               />
             </div>
 
+            <!-- 6. Código de referido (opcional, se autocompleta con ?ref=CODIGO) -->
+            <div>
+              <label for="ref_code" class="mb-1.5 flex items-center justify-between text-xs font-medium uppercase tracking-wider text-slate-300">
+                <span>Código de referido</span>
+                <span class="font-mono text-[11px] normal-case text-slate-500">Opcional</span>
+              </label>
+              <input
+                type="text"
+                id="ref_code"
+                name="ref_code"
+                placeholder="Ej. ING-4821 (si te invitó alguien del Movimiento)"
+                class="w-full rounded-md border border-slate-700 bg-carbon px-3.5 py-3 font-mono text-sm uppercase text-white placeholder-slate-500 placeholder:font-sans placeholder:normal-case transition focus:border-citrus focus:outline-none focus:ring-1 focus:ring-citrus"
+              />
+              <p class="mt-1.5 text-xs text-slate-400">
+                Si no tenés un código, podés dejar este campo en blanco.
+              </p>
+            </div>
+
             <!-- Mensaje de error de validación o red -->
             <div id="form-error" class="hidden rounded-md border border-red-500/40 bg-red-950/50 px-4 py-3 text-xs text-red-200"></div>
 
@@ -534,7 +539,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
           </form>
         </div>
 
-        <!-- BLOQUE B: PANTALLA DE GRACIAS (Entrega inmediata + Motor de referidos) -->
+        <!-- Bloque B: Pantalla de gracias (entrega inmediata y motor de referidos) -->
         <div id="thanks-card" class="hidden animate-fade-up rounded-xl border border-slate-700 bg-slatepanel/80 p-6 shadow-2xl sm:p-9">
           <!-- Aviso si ya estaba registrado -->
           <div id="duplicate-notice" class="mb-5 hidden rounded-md border border-electric/40 bg-electric/10 px-4 py-3 text-xs leading-relaxed text-sky-100">
@@ -659,13 +664,11 @@ COMPROMISOS BASE EN DISCUSIÓN:
     </section>
   </main>
 
-  <!-- =====================================================================
-       FOOTER SOBRIO
-       ===================================================================== -->
+  <!-- Footer sobrio -->
   <footer class="border-t border-slate-800/80 py-10">
     <div class="mx-auto flex max-w-4xl flex-col items-start justify-between gap-4 px-5 text-xs text-slate-500 sm:flex-row sm:items-center">
       <div>
-        <span class="font-semibold text-slate-300" data-var="movementName"></span>
+        <span class="font-semibold text-slate-300" data-var="movementName">MOVIMIENTO INGENIO</span>
         <span class="mx-2">·</span>
         <span>Tucumán (UTN-FRT) · Acta Tecnológica Federal v0.1</span>
       </div>
@@ -675,9 +678,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
     </div>
   </footer>
 
-  <!-- =====================================================================
-       MODAL DEL ACTA COMPLETA (v0.1)
-       ===================================================================== -->
+  <!-- Modal del Acta completa (v0.1) -->
   <div id="acta-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="acta-modal-title">
     <div class="relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-stone-400 bg-ivory text-ink shadow-2xl">
       <!-- Encabezado del modal -->
@@ -710,9 +711,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
     </div>
   </div>
 
-  <!-- =====================================================================
-       LÓGICA DE LA LANDING (Config, WhatsApp AR, ?ref=, Apps Script)
-       ===================================================================== -->
+  <!-- Lógica de la landing (Config, WhatsApp AR, ?ref=, Apps Script) -->
   <script>
     (function () {
       const STORAGE_REF_KEY = 'mf_referrer_code';
@@ -720,7 +719,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
 
       // 1. Hidratar variables de marca en el DOM
       function hydrateBrandVars() {
-        document.title = `${CONFIG.MOVEMENT_NAME} — Acta Tecnológica Federal v0.1`;
+        document.title = `${CONFIG.MOVEMENT_NAME} — Tucumán · UTN-FRT`;
         document.querySelectorAll('[data-var="movementName"]').forEach(el => {
           el.textContent = CONFIG.MOVEMENT_NAME;
         });
@@ -733,7 +732,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
         document.getElementById('acta-modal-content').textContent = CONFIG.ACTA_TEXT;
       }
 
-      // 2. Resolver URL base para links de referidos (si DOMAIN_URL aún es placeholder, usa la URL real actual)
+      // 2. Resolver URL base para links de referidos
       function getShareBaseUrl() {
         if (CONFIG.DOMAIN_URL && !CONFIG.DOMAIN_URL.includes('[dominio]')) {
           return CONFIG.DOMAIN_URL.replace(/\/+$/, '');
@@ -746,35 +745,25 @@ COMPROMISOS BASE EN DISCUSIÓN:
         if (!rawInput) return { valid: false, normalized: '', error: 'Ingresá tu número de WhatsApp.' };
 
         let digits = String(rawInput).replace(/\D/g, '');
-
-        // Quitar prefijo internacional 00
         if (digits.startsWith('00')) digits = digits.slice(2);
-
-        // Quitar código país 54
         if (digits.startsWith('54')) digits = digits.slice(2);
-
-        // Quitar el 9 móvil internacional si quedó adelante (ej. 9 381 5551234 o 9 0381 15 5551234)
         if (digits.startsWith('9') && digits.length >= 11) {
           digits = digits.slice(1);
         }
-
-        // Quitar 0 inicial del código de área (ej. 0381 -> 381)
         if (digits.startsWith('0')) {
           digits = digits.slice(1);
         }
 
-        // Quitar el 15 móvil local si tiene 12 dígitos (área + 15 + número)
         if (digits.length === 12) {
           if (digits.startsWith('1115')) {
-            digits = '11' + digits.slice(4); // AMBA (11 + 8 dígitos)
+            digits = '11' + digits.slice(4);
           } else if (/^\d{3}15\d{7}$/.test(digits)) {
-            digits = digits.slice(0, 3) + digits.slice(5); // Áreas 3 dígitos (ej. 381 + 7 dígitos)
+            digits = digits.slice(0, 3) + digits.slice(5);
           } else if (/^\d{4}15\d{6}$/.test(digits)) {
-            digits = digits.slice(0, 4) + digits.slice(6); // Áreas 4 dígitos (ej. 3865 + 6 dígitos)
+            digits = digits.slice(0, 4) + digits.slice(6);
           }
         }
 
-        // Un celular argentino sin 0 ni 15 siempre tiene exactamente 10 dígitos
         if (digits.length !== 10) {
           return {
             valid: false,
@@ -786,18 +775,23 @@ COMPROMISOS BASE EN DISCUSIÓN:
         return { valid: true, normalized: '549' + digits, error: '' };
       }
 
-      // 4. Capturar y persistir ?ref=CODIGO
+      // 4. Sanitizar código de referido
+      function cleanRefCode(raw) {
+        return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      }
+
+      // 5. Capturar y persistir ?ref=CODIGO y sincronizar el campo visible
       function captureReferrer() {
         const params = new URLSearchParams(window.location.search);
-        const urlRef = (params.get('ref') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+        const urlRef = cleanRefCode(params.get('ref'));
 
         if (urlRef) {
           localStorage.setItem(STORAGE_REF_KEY, urlRef);
         }
 
-        const activeRef = urlRef || localStorage.getItem(STORAGE_REF_KEY) || '';
-        const hiddenInput = document.getElementById('ref_code');
-        hiddenInput.value = activeRef;
+        const activeRef = urlRef || cleanRefCode(localStorage.getItem(STORAGE_REF_KEY));
+        const refInput = document.getElementById('ref_code');
+        refInput.value = activeRef;
 
         if (activeRef) {
           document.getElementById('hero-ref-code').textContent = activeRef;
@@ -807,10 +801,16 @@ COMPROMISOS BASE EN DISCUSIÓN:
           document.getElementById('form-ref-code').textContent = activeRef;
           document.getElementById('form-ref-pill').classList.remove('hidden');
           document.getElementById('form-ref-pill').classList.add('flex');
+        } else {
+          document.getElementById('hero-ref-banner').classList.add('hidden');
+          document.getElementById('hero-ref-banner').classList.remove('inline-flex');
+
+          document.getElementById('form-ref-pill').classList.add('hidden');
+          document.getElementById('form-ref-pill').classList.remove('flex');
         }
       }
 
-      // 5. Renderizar barra de progreso de referidos
+      // 6. Renderizar barra de progreso de referidos
       function updateReferralProgressUI(count, estado) {
         const umbral = CONFIG.UMBRAL_CONSTRUCTOR || 3;
         const safeCount = Math.max(0, Number(count) || 0);
@@ -831,7 +831,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
         });
       }
 
-      // 6. Mostrar pantalla de Gracias
+      // 7. Mostrar pantalla de Gracias
       function renderThanksScreen(userData) {
         document.getElementById('form-card').classList.add('hidden');
         const thanksCard = document.getElementById('thanks-card');
@@ -866,14 +866,13 @@ COMPROMISOS BASE EN DISCUSIÓN:
         const shareUrl = `${getShareBaseUrl()}/?ref=${encodeURIComponent(userData.codigo)}`;
         document.getElementById('share-link-input').value = shareUrl;
 
-        const movLabel = CONFIG.MOVEMENT_NAME.includes('[NOMBRE') ? 'este espacio federal' : CONFIG.MOVEMENT_NAME;
-        const waText = `Che, te paso ${movLabel} que estamos armando desde Tucumán (UTN-FRT) sin carnet partidario: un borrador abierto del Acta Tecnológica Federal v0.1 para empujar proyectos concretos acá. Te sumás en 30 segundos y te bajás el Kit al toque: ${shareUrl}`;
+        const waText = `Che, te paso el ${CONFIG.MOVEMENT_NAME} que estamos armando desde Tucumán (UTN-FRT) sin carnet partidario. Problema argentino, solución argentina. Te sumás en 30 segundos y te bajás el Kit al toque: ${shareUrl}`;
         document.getElementById('whatsapp-share-btn').href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
 
         updateReferralProgressUI(userData.referidos || 0, userData.estado);
       }
 
-      // 7. Consultar estado actualizado de referidos en Apps Script (GET)
+      // 8. Consultar estado actualizado de referidos en Apps Script (GET)
       async function refreshReferrals(code) {
         const msgEl = document.getElementById('refresh-status-msg');
         if (!CONFIG.APPS_SCRIPT_URL || CONFIG.APPS_SCRIPT_URL.includes('[URL_WEB_APP')) {
@@ -900,7 +899,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
         }
       }
 
-      // 8. Enviar formulario
+      // 9. Enviar formulario
       async function handleFormSubmit(e) {
         e.preventDefault();
         const errorBox = document.getElementById('form-error');
@@ -911,7 +910,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
         const perfil = document.getElementById('perfil').value;
         const problema = document.getElementById('problema').value.trim();
         const email = document.getElementById('email').value.trim();
-        const referidoPor = document.getElementById('ref_code').value.trim();
+        const referidoPor = cleanRefCode(document.getElementById('ref_code').value);
 
         if (nombre.length < 3) {
           return showError('Ingresá tu nombre y apellido completo.');
@@ -950,7 +949,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
         if (isPlaceholderApi) {
           const params = new URLSearchParams(window.location.search);
           if (params.get('demo') === '1') {
-            const prefix = CONFIG.ALIAS_PREFIX.includes('[PREFIJO') ? 'PF' : CONFIG.ALIAS_PREFIX;
+            const prefix = CONFIG.ALIAS_PREFIX.includes('[PREFIJO') ? 'ING' : CONFIG.ALIAS_PREFIX;
             const demoUser = {
               ok: true,
               duplicate: false,
@@ -970,7 +969,6 @@ COMPROMISOS BASE EN DISCUSIÓN:
         }
 
         try {
-          // text/plain evita el preflight CORS OPTIONS en Google Apps Script y devuelve JSON limpio
           const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1006,7 +1004,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
         spinner.classList.toggle('hidden', !isLoading);
       }
 
-      // 9. Eventos de UI (Modal, Preview WhatsApp, Copiar Link, Reset)
+      // 10. Eventos de UI
       function bindEvents() {
         // Preview en vivo de WhatsApp normalizado
         const waInput = document.getElementById('whatsapp');
@@ -1018,6 +1016,17 @@ COMPROMISOS BASE EN DISCUSIÓN:
             waPreview.classList.remove('hidden');
           } else {
             waPreview.classList.add('hidden');
+          }
+        });
+
+        // Sincronizar edición manual del código de referido
+        const refInput = document.getElementById('ref_code');
+        refInput.addEventListener('input', () => {
+          const val = cleanRefCode(refInput.value);
+          if (val) {
+            localStorage.setItem(STORAGE_REF_KEY, val);
+          } else {
+            localStorage.removeItem(STORAGE_REF_KEY);
           }
         });
 
@@ -1074,12 +1083,11 @@ COMPROMISOS BASE EN DISCUSIÓN:
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
       }
 
-      // 10. Inicialización
+      // 11. Inicialización
       hydrateBrandVars();
       captureReferrer();
       bindEvents();
 
-      // Si ya se registró desde este navegador, restaurar su pantalla de gracias
       const existingUser = localStorage.getItem(STORAGE_USER_KEY);
       if (existingUser) {
         try {
