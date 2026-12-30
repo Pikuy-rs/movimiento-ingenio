@@ -3,14 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MOVIMIENTO INGENIO — Tucumán · UTN-FRT</title>
+  <title>Movimiento Ingenio — Acta del Ingenio v0.1</title>
   <meta name="description" content="Movimiento Ingenio: problema argentino, solución argentina. Sin carnet partidario, primero se mide, después se ejecuta y recién después se comunica." />
 
-  <!-- Open Graph (vista previa limpia al compartir por WhatsApp) -->
+  <!-- Favicon y sello para dispositivos -->
+  <link rel="icon" type="image/png" href="assets/favicon-ingenio.png" />
+  <link rel="apple-touch-icon" href="assets/favicon-ingenio.png" />
+
+  <!-- Open Graph / WhatsApp (si cambiás el nombre del repo, actualizá la URL de og:image) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="¿Diseñamos tecnología desde Tucumán o la buscamos afuera?" />
+  <meta property="og:site_name" content="Movimiento Ingenio" />
+  <meta property="og:title" content="Movimiento Ingenio — ¿Diseñamos tecnología desde Tucumán o la buscamos afuera?" />
   <meta property="og:description" content="Sumate al Movimiento Ingenio. Problema argentino, solución argentina. Sin carnet partidario ni declamaciones vacías." />
+  <meta property="og:image" content="https://pikuy-rs.github.io/movimiento-ingenio/assets/og-ingenio.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="es_AR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://pikuy-rs.github.io/movimiento-ingenio/assets/og-ingenio.png" />
 
   <!-- Google Fonts: Cormorant Garamond (editorial serif) + Inter (UI) + JetBrains Mono (datos técnicos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,7 +60,7 @@
       background-size: 28px 28px;
     }
 
-    /* Hojas del libro de actas abierto (marfil técnico + renglones finos) */
+    /* Hojas del libro abierto (marfil técnico + renglones finos) */
     .acta-paper {
       background-color: #F6F3EB;
       background-image: linear-gradient(to bottom, transparent 31px, rgba(15, 23, 42, 0.07) 32px);
@@ -85,21 +95,21 @@
        ===================================================================== -->
   <script>
     const CONFIG = {
-      // 0. Variables de marca
-      MOVEMENT_NAME: "MOVIMIENTO INGENIO",
-      GENTILICIO_BASE: "[GENTILICIO]",                 // ej. "Federal"
-      GENTILICIO_ACCION: "[GENTILICIO EN ACCIÓN]",     // ej. "Federal en Acción"
-      ALIAS_PREFIX: "ING",                             // ej. "ING" (debe coincidir con la pestaña Config de Google Sheets)
+      // Variables de marca
+      MOVEMENT_NAME: "Movimiento Ingenio",
+      GENTILICIO_BASE: "[GENTILICIO]",                 // ej. "Adherente" o el que elijas en Config
+      GENTILICIO_ACCION: "[GENTILICIO EN ACCIÓN]",     // ej. "Proyectista" o el que elijas en Config
+      ALIAS_PREFIX: "ING",                             // debe coincidir con la pestaña Config de Google Sheets
       DOMAIN_URL: "https://[dominio]",                 // si queda con [dominio], usa la URL actual automáticamente
       KIT_URL: "[URL_DESCARGA_KIT_BIENVENIDA]",        // link a Google Drive / PDF del Kit de Bienvenida
 
       // URL de tu Web App de Google Apps Script (termina en /exec)
-      APPS_SCRIPT_URL: "[URL_WEB_APP_APPS_SCRIPT]",
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxp2Kut-rzceOY6_x5yMPl09CNzKIU4p-EwRhfC-DnZ6iEjZ1baTBBdy-4HuxooLw4v5Q/exec",
 
-      // Umbral de referidos para desbloquear el Kit de Constructor
-      UMBRAL_CONSTRUCTOR: 3,
+      // Umbral de referidos para desbloquear el Kit de Nivel 1
+      UMBRAL_NIVEL1: 3,
 
-      // Borrador completo del Acta (se muestra al abrir el modal del libro abierto)
+      // Borrador completo del Acta del Ingenio (se muestra al abrir el modal del libro abierto)
       ACTA_TEXT: `[PEGAR AQUÍ EL BORRADOR v0.1 DEL ACTA DEL INGENIO]
 
 ---
@@ -112,22 +122,25 @@ COMPROMISOS BASE EN DISCUSIÓN:
 2. Valor agregado en origen: vincular ingeniería, pymes, industria, economía del conocimiento y economía circular con proyección exportadora.
 3. Universidad al servicio del pueblo: defender la gratuidad exigiendo rigor, extensión territorial, formación laboral y uso responsable de la tecnología.
 4. Soberanía territorial y tecnológica: visibilizar el territorio bicontinental, impulsar infraestructura propia y proteger datos e infraestructuras críticas.
-5. Pacto abierto sin carnet partidario: las firmas y notas manuscritas del libro físico se integran al mismo registro que los aportes digitales para definir el Acta v1.0 y el primer piloto.`
+5. Pacto abierto sin carnet partidario: las firmas y notas manuscritas del libro físico se integran al mismo registro que los aportes digitales para definir el Acta del Ingenio v1.0 y el primer piloto.`
     };
   </script>
 
-  <!-- Barra superior minimalista -->
+  <!-- Barra superior con logotipo protagonista -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-carbon/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-4xl items-center justify-between px-5 py-3.5">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-block h-2 w-2 rounded-full bg-citrus"></span>
-        <span class="text-sm font-semibold tracking-wide text-slate-100" data-var="movementName">MOVIMIENTO INGENIO</span>
-      </div>
-      <div class="flex items-center gap-3">
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-5 py-3">
+      <a href="#" class="flex items-center gap-3 focus:outline-none" aria-label="Movimiento Ingenio — Inicio">
+        <img
+          src="assets/logo-ingenio.png"
+          alt="Movimiento Ingenio"
+          class="h-10 w-auto object-contain sm:h-12"
+        />
+      </a>
+      <div class="flex items-center gap-3.5">
         <span class="hidden sm:inline-block font-mono text-[11px] uppercase tracking-wider text-slate-400">
           Tucumán · UTN-FRT · v0.1
         </span>
-        <a href="#sumarse" class="rounded-md bg-citrus px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#e53e0e]">
+        <a href="#sumarse" class="rounded-md bg-citrus px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#e53e0e]">
           Sumarme
         </a>
       </div>
@@ -673,7 +686,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
 
             <!-- Regla de progreso -->
             <p class="mt-4 text-xs leading-relaxed text-slate-300">
-              Cuando <strong class="text-white">3 personas</strong> se sumen con tu link, pasás a <strong class="text-electric" data-var="gentilicioAccion"></strong>, desbloqueás el <strong class="text-white">Kit de Constructor</strong> y te sumamos a la mesa donde se co-escribe el Acta del Ingenio v1.0 y se elige el primer piloto.
+              Cuando <strong class="text-white">3 personas</strong> se sumen con tu link, pasás a <strong class="text-electric" data-var="gentilicioAccion"></strong>, desbloqueás el <strong class="text-white">Kit de Nivel 1</strong> y te sumamos a la mesa donde se co-escribe el Acta del Ingenio v1.0 y se elige el primer piloto.
             </p>
 
             <!-- Consulta en vivo de referidos -->
@@ -697,13 +710,19 @@ COMPROMISOS BASE EN DISCUSIÓN:
     </section>
   </main>
 
-  <!-- Footer sobrio -->
+  <!-- Footer sobrio con sello circular de marca -->
   <footer class="border-t border-slate-800/80 py-10">
     <div class="mx-auto flex max-w-4xl flex-col items-start justify-between gap-4 px-5 text-xs text-slate-500 sm:flex-row sm:items-center">
-      <div>
-        <span class="font-semibold text-slate-300" data-var="movementName">MOVIMIENTO INGENIO</span>
-        <span class="mx-2">·</span>
-        <span>Tucumán (UTN-FRT) · Acta del Ingenio v0.1</span>
+      <div class="flex items-center gap-3">
+        <img
+          src="assets/favicon-ingenio.png"
+          alt="Sello Movimiento Ingenio"
+          class="h-10 w-10 rounded-full object-contain"
+        />
+        <div>
+          <span class="block font-semibold text-slate-200" data-var="movementName">Movimiento Ingenio</span>
+          <span class="text-slate-500">Tucumán (UTN-FRT) · Acta del Ingenio v0.1</span>
+        </div>
       </div>
       <div class="font-mono text-[11px]">
         Primero medir · Después ejecutar · Después comunicar
@@ -711,7 +730,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
     </div>
   </footer>
 
-  <!-- Modal del Acta completa (v0.1) -->
+  <!-- Modal del Acta del Ingenio completa (v0.1) -->
   <div id="acta-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="acta-modal-title">
     <div class="relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-stone-400 bg-ivory text-ink shadow-2xl">
       <!-- Encabezado del modal -->
@@ -747,12 +766,12 @@ COMPROMISOS BASE EN DISCUSIÓN:
   <!-- Lógica de la landing (Config, Canales, WhatsApp AR, ?ref=, Apps Script) -->
   <script>
     (function () {
-      const STORAGE_REF_KEY = 'mf_referrer_code';
-      const STORAGE_USER_KEY = 'mf_registered_user';
+      const STORAGE_REF_KEY = 'mi_referrer_code';
+      const STORAGE_USER_KEY = 'mi_registered_user';
 
       // 1. Hidratar variables de marca en el DOM
       function hydrateBrandVars() {
-        document.title = `${CONFIG.MOVEMENT_NAME} — Tucumán · UTN-FRT`;
+        document.title = `${CONFIG.MOVEMENT_NAME} — Acta del Ingenio v0.1`;
         document.querySelectorAll('[data-var="movementName"]').forEach(el => {
           el.textContent = CONFIG.MOVEMENT_NAME;
         });
@@ -859,7 +878,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
 
       // 7. Renderizar barra de progreso de referidos
       function updateReferralProgressUI(count, estado) {
-        const umbral = CONFIG.UMBRAL_CONSTRUCTOR || 3;
+        const umbral = CONFIG.UMBRAL_NIVEL1 || 3;
         const safeCount = Math.max(0, Number(count) || 0);
         document.getElementById('ref-progress-label').textContent = `Llevás ${safeCount} de ${umbral}`;
 
@@ -913,7 +932,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
         const shareUrl = `${getShareBaseUrl()}/?ref=${encodeURIComponent(userData.codigo)}`;
         document.getElementById('share-link-input').value = shareUrl;
 
-        const waText = `Che, te paso el ${CONFIG.MOVEMENT_NAME} que estamos armando desde Tucumán (UTN-FRT) sin carnet partidario. Problema argentino, solución argentina. Te sumás en 30 segundos y te bajás el Kit al toque: ${shareUrl}`;
+        const waText = `Che, te paso ${CONFIG.MOVEMENT_NAME} que estamos armando desde Tucumán (UTN-FRT) sin carnet partidario. Problema argentino, solución argentina. Te sumás en 30 segundos y te bajás el Kit al toque: ${shareUrl}`;
         document.getElementById('whatsapp-share-btn').href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
 
         updateReferralProgressUI(userData.referidos || 0, userData.estado);
@@ -1137,7 +1156,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
           captureReferrer();
         });
 
-        // Modal del Acta
+        // Modal del Acta del Ingenio
         const modal = document.getElementById('acta-modal');
         const openModal = () => {
           modal.classList.remove('hidden');
