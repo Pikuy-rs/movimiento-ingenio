@@ -91,7 +91,7 @@
       GENTILICIO_ACCION: "[GENTILICIO EN ACCIÓN]",     // ej. "Federal en Acción"
       ALIAS_PREFIX: "ING",                             // ej. "ING" (debe coincidir con la pestaña Config de Google Sheets)
       DOMAIN_URL: "https://[dominio]",                 // si queda con [dominio], usa la URL actual automáticamente
-      KIT_URL: "[URL_DESCARGA_KIT_NIVEL_0]",           // link a Google Drive / PDF del Kit de Bienvenida Nivel 0
+      KIT_URL: "[URL_DESCARGA_KIT_BIENVENIDA]",        // link a Google Drive / PDF del Kit de Bienvenida
 
       // URL de tu Web App de Google Apps Script (termina en /exec)
       APPS_SCRIPT_URL: "[URL_WEB_APP_APPS_SCRIPT]",
@@ -99,8 +99,8 @@
       // Umbral de referidos para desbloquear el Kit de Constructor
       UMBRAL_CONSTRUCTOR: 3,
 
-      // Borrador completo del Acta (se muestra al abrir el modal del libro de actas)
-      ACTA_TEXT: `[PEGAR AQUÍ EL BORRADOR v0.1 DEL ACTA TECNOLÓGICA FEDERAL]
+      // Borrador completo del Acta (se muestra al abrir el modal del libro abierto)
+      ACTA_TEXT: `[PEGAR AQUÍ EL BORRADOR v0.1 DEL ACTA DEL INGENIO]
 
 ---
 BORRADOR ABIERTO v0.1 — MOVIMIENTO INGENIO (TUCUMÁN · UTN-FRT)
@@ -166,7 +166,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
           </a>
           <a href="#acta"
              class="inline-flex items-center justify-center rounded-md border border-slate-700 bg-slatepanel/40 px-5 py-3.5 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:text-white">
-            Conocer el Acta
+            Leer el Acta del Ingenio
           </a>
         </div>
 
@@ -288,20 +288,20 @@ COMPROMISOS BASE EN DISCUSIÓN:
       </div>
     </section>
 
-    <!-- 3. DOCUMENTO VIVO / ACTA TECNOLÓGICA FEDERAL (LIBRO DE ACTAS ABIERTO) -->
+    <!-- 3. DOCUMENTO VIVO / ACTA DEL INGENIO (LIBRO ABIERTO) -->
     <section id="acta" class="border-b border-slate-800/80 py-16 sm:py-20">
       <div class="mx-auto max-w-4xl px-5">
         <div class="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-citrus">Documento vivo · Pacto fundacional</p>
+            <p class="font-mono text-xs uppercase tracking-widest text-citrus">DOCUMENTO VIVO · BORRADOR v0.1</p>
             <h2 class="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">
-              Acta Tecnológica Federal
+              Acta del Ingenio — Libro abierto
             </h2>
           </div>
           <span class="font-mono text-xs text-slate-400">ESTADO: BORRADOR v0.1 → v1.0</span>
         </div>
 
-        <!-- Contenedor estético de Libro de Actas físico abierto -->
+        <!-- Contenedor estético de Libro abierto -->
         <div class="overflow-hidden rounded-lg border border-slate-700 bg-slate-900 p-1.5 shadow-2xl sm:p-2">
           <div class="grid overflow-hidden rounded border border-stone-300 md:grid-cols-2">
 
@@ -321,7 +321,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
                 </h3>
 
                 <p class="mt-4 text-sm leading-relaxed text-stone-800">
-                  No escribimos una declaración de escritorio para archivar en un cajón: el <strong>Acta Tecnológica Federal</strong> es el pacto de trabajo abierto y verificable con el que empieza a caminar el Movimiento Ingenio.
+                  No escribimos una declaración de escritorio para archivar en un cajón: el <strong>Acta del Ingenio</strong> es el pacto de trabajo abierto y verificable con el que empieza a caminar el Movimiento Ingenio.
                 </p>
 
                 <p class="mt-3 text-sm leading-relaxed text-stone-800">
@@ -367,7 +367,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
                   </li>
                   <li class="flex gap-2.5">
                     <span class="font-mono text-xs font-semibold text-citrus">05.</span>
-                    <span><strong>Construcción abierta sin carnet:</strong> el trabajo colectivo de esta etapa define el Acta v1.0 y el primer piloto a ejecutar.</span>
+                    <span><strong>Construcción abierta sin carnet:</strong> el trabajo colectivo de esta etapa define el Acta del Ingenio v1.0 y el primer piloto a ejecutar.</span>
                   </li>
                 </ol>
 
@@ -403,7 +403,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
               Sumate al Movimiento y bajá el Kit
             </h2>
             <p class="mt-2 text-sm text-slate-400">
-              No dependemos del email: apenas confirmás, te entregamos el <strong>Kit de Bienvenida (Nivel 0)</strong> y tu link de referido acá mismo en pantalla.
+              Apenas confirmás, te enviamos el <strong>Kit de Bienvenida</strong> por el canal que elijas y te mostramos tu link de referido en pantalla.
             </p>
           </div>
 
@@ -430,16 +430,49 @@ COMPROMISOS BASE EN DISCUSIÓN:
               />
             </div>
 
-            <!-- 2. WhatsApp -->
+            <!-- 2. Canal preferido de envío y contacto -->
             <div>
-              <label for="whatsapp" class="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300">
-                WhatsApp <span class="text-citrus">*</span>
+              <span class="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-300">
+                ¿Por dónde preferís que te enviemos el Kit y te contactemos? <span class="text-citrus">*</span>
+              </span>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-md border border-slate-700 bg-carbon px-3.5 py-3 text-sm text-slate-200 transition hover:border-slate-500 has-[:checked]:border-citrus has-[:checked]:bg-citrus/10">
+                  <input
+                    type="checkbox"
+                    id="canal_whatsapp"
+                    name="canal_preferido"
+                    value="WhatsApp"
+                    class="h-4 w-4 rounded border-slate-600 bg-slate-900 text-citrus accent-[#FF4713] focus:ring-citrus"
+                  />
+                  <span>WhatsApp</span>
+                </label>
+
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-md border border-slate-700 bg-carbon px-3.5 py-3 text-sm text-slate-200 transition hover:border-slate-500 has-[:checked]:border-citrus has-[:checked]:bg-citrus/10">
+                  <input
+                    type="checkbox"
+                    id="canal_email"
+                    name="canal_preferido"
+                    value="Email"
+                    class="h-4 w-4 rounded border-slate-600 bg-slate-900 text-citrus accent-[#FF4713] focus:ring-citrus"
+                  />
+                  <span>Email</span>
+                </label>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-400">
+                Podés marcar una o ambas opciones.
+              </p>
+            </div>
+
+            <!-- 3. WhatsApp -->
+            <div>
+              <label for="whatsapp" class="mb-1.5 flex items-center justify-between text-xs font-medium uppercase tracking-wider text-slate-300">
+                <span>WhatsApp <span id="wa-req-star" class="hidden text-citrus">*</span></span>
+                <span id="wa-opt-label" class="font-mono text-[11px] normal-case text-slate-500">Opcional</span>
               </label>
               <input
                 type="tel"
                 id="whatsapp"
                 name="whatsapp"
-                required
                 inputmode="tel"
                 autocomplete="tel"
                 placeholder="Ej. 381 555 1234"
@@ -451,7 +484,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
               </div>
             </div>
 
-            <!-- 3. Perfil -->
+            <!-- 4. Perfil -->
             <div>
               <label for="perfil" class="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300">
                 Tu perfil <span class="text-citrus">*</span>
@@ -471,7 +504,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
               </select>
             </div>
 
-            <!-- 4. Problema concreto -->
+            <!-- 5. Problema concreto -->
             <div>
               <label for="problema" class="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300">
                 ¿Qué problema concreto de tu carrera, trabajo o barrio querés ayudar a destrabar? <span class="text-citrus">*</span>
@@ -487,23 +520,23 @@ COMPROMISOS BASE EN DISCUSIÓN:
               ></textarea>
             </div>
 
-            <!-- 5. Email (opcional) -->
+            <!-- 6. Email -->
             <div>
               <label for="email" class="mb-1.5 flex items-center justify-between text-xs font-medium uppercase tracking-wider text-slate-300">
-                <span>Email</span>
-                <span class="font-mono text-[11px] normal-case text-slate-500">Opcional</span>
+                <span>Email <span id="email-req-star" class="hidden text-citrus">*</span></span>
+                <span id="email-opt-label" class="font-mono text-[11px] normal-case text-slate-500">Opcional</span>
               </label>
               <input
                 type="email"
                 id="email"
                 name="email"
                 autocomplete="email"
-                placeholder="tu@correo.com (opcional)"
+                placeholder="tu@correo.com"
                 class="w-full rounded-md border border-slate-700 bg-carbon px-3.5 py-3 text-sm text-white placeholder-slate-500 transition focus:border-citrus focus:outline-none focus:ring-1 focus:ring-citrus"
               />
             </div>
 
-            <!-- 6. Código de referido (opcional, se autocompleta con ?ref=CODIGO) -->
+            <!-- 7. Código de referido (opcional, se autocompleta con ?ref=CODIGO) -->
             <div>
               <label for="ref_code" class="mb-1.5 flex items-center justify-between text-xs font-medium uppercase tracking-wider text-slate-300">
                 <span>Código de referido</span>
@@ -543,7 +576,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
         <div id="thanks-card" class="hidden animate-fade-up rounded-xl border border-slate-700 bg-slatepanel/80 p-6 shadow-2xl sm:p-9">
           <!-- Aviso si ya estaba registrado -->
           <div id="duplicate-notice" class="mb-5 hidden rounded-md border border-electric/40 bg-electric/10 px-4 py-3 text-xs leading-relaxed text-sky-100">
-            Ya estabas registrado con este WhatsApp. Recuperamos tu número de sumado y tu link único para que puedas descargar el Kit y seguir invitando sin duplicar datos.
+            Ya estabas registrado con este contacto. Recuperamos tu número de sumado y tu link único para que puedas descargar el Kit y seguir invitando sin duplicar datos.
           </div>
 
           <!-- Encabezado de pertenencia -->
@@ -573,10 +606,10 @@ COMPROMISOS BASE EN DISCUSIÓN:
 
           <!-- Paso 1: Descarga inmediata del Kit -->
           <div class="mt-6 rounded-lg border border-citrus/35 bg-citrus/10 p-5">
-            <p class="font-mono text-[11px] uppercase tracking-wider text-citrus">Entrega inmediata · Sin revisar el mail</p>
-            <h3 class="mt-1 text-base font-semibold text-white">Kit de Bienvenida (Nivel 0)</h3>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-citrus">Entrega inmediata</p>
+            <h3 class="mt-1 text-base font-semibold text-white">Kit de Bienvenida</h3>
             <p class="mt-1 text-xs leading-relaxed text-slate-300">
-              Incluye el resumen operativo del Acta v0.1, los tres ejes con datos verificables y las consignas para aportar desde tu perfil.
+              Incluye el resumen operativo del Acta del Ingenio v0.1, los tres ejes con datos verificables y las consignas para aportar desde tu perfil.
             </p>
             <a id="kit-download-btn"
                href="#"
@@ -586,7 +619,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
               <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
               </svg>
-              <span>Descargar Kit de Bienvenida (Nivel 0)</span>
+              <span>Descargar Kit de Bienvenida</span>
             </a>
           </div>
 
@@ -640,7 +673,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
 
             <!-- Regla de progreso -->
             <p class="mt-4 text-xs leading-relaxed text-slate-300">
-              Cuando <strong class="text-white">3 personas</strong> se sumen con tu link, pasás a <strong class="text-electric" data-var="gentilicioAccion"></strong>, desbloqueás el <strong class="text-white">Kit de Constructor</strong> y te sumamos a la mesa donde se co-escribe el Acta v1.0 y se elige el primer piloto.
+              Cuando <strong class="text-white">3 personas</strong> se sumen con tu link, pasás a <strong class="text-electric" data-var="gentilicioAccion"></strong>, desbloqueás el <strong class="text-white">Kit de Constructor</strong> y te sumamos a la mesa donde se co-escribe el Acta del Ingenio v1.0 y se elige el primer piloto.
             </p>
 
             <!-- Consulta en vivo de referidos -->
@@ -670,7 +703,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
       <div>
         <span class="font-semibold text-slate-300" data-var="movementName">MOVIMIENTO INGENIO</span>
         <span class="mx-2">·</span>
-        <span>Tucumán (UTN-FRT) · Acta Tecnológica Federal v0.1</span>
+        <span>Tucumán (UTN-FRT) · Acta del Ingenio v0.1</span>
       </div>
       <div class="font-mono text-[11px]">
         Primero medir · Después ejecutar · Después comunicar
@@ -684,9 +717,9 @@ COMPROMISOS BASE EN DISCUSIÓN:
       <!-- Encabezado del modal -->
       <div class="flex items-center justify-between border-b border-stone-300 bg-[#ECE7DB] px-6 py-4">
         <div>
-          <p class="font-mono text-[11px] uppercase tracking-wider text-stone-600">Libro de Actas Abierto · Borrador v0.1</p>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-stone-600">DOCUMENTO VIVO · BORRADOR v0.1</p>
           <h3 id="acta-modal-title" class="font-serif text-2xl font-bold text-ink">
-            Acta Tecnológica Federal
+            Acta del Ingenio
           </h3>
         </div>
         <button type="button" id="close-acta-modal" class="rounded-md p-2 text-stone-600 transition hover:bg-stone-300/60 hover:text-ink" aria-label="Cerrar borrador">
@@ -711,7 +744,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
     </div>
   </div>
 
-  <!-- Lógica de la landing (Config, WhatsApp AR, ?ref=, Apps Script) -->
+  <!-- Lógica de la landing (Config, Canales, WhatsApp AR, ?ref=, Apps Script) -->
   <script>
     (function () {
       const STORAGE_REF_KEY = 'mf_referrer_code';
@@ -810,7 +843,21 @@ COMPROMISOS BASE EN DISCUSIÓN:
         }
       }
 
-      // 6. Renderizar barra de progreso de referidos
+      // 6. Actualizar etiquetas Obligatorio/Opcional según checkboxes de canal
+      function syncChannelRequirements() {
+        const wantWa = document.getElementById('canal_whatsapp').checked;
+        const wantEmail = document.getElementById('canal_email').checked;
+
+        document.getElementById('wa-req-star').classList.toggle('hidden', !wantWa);
+        document.getElementById('wa-opt-label').textContent = wantWa ? 'Obligatorio' : 'Opcional';
+        document.getElementById('whatsapp').required = wantWa;
+
+        document.getElementById('email-req-star').classList.toggle('hidden', !wantEmail);
+        document.getElementById('email-opt-label').textContent = wantEmail ? 'Obligatorio' : 'Opcional';
+        document.getElementById('email').required = wantEmail;
+      }
+
+      // 7. Renderizar barra de progreso de referidos
       function updateReferralProgressUI(count, estado) {
         const umbral = CONFIG.UMBRAL_CONSTRUCTOR || 3;
         const safeCount = Math.max(0, Number(count) || 0);
@@ -831,7 +878,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
         });
       }
 
-      // 7. Mostrar pantalla de Gracias
+      // 8. Mostrar pantalla de Gracias
       function renderThanksScreen(userData) {
         document.getElementById('form-card').classList.add('hidden');
         const thanksCard = document.getElementById('thanks-card');
@@ -848,7 +895,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
           document.getElementById('duplicate-notice').classList.add('hidden');
         }
 
-        // Link del Kit Nivel 0
+        // Link del Kit de Bienvenida
         const kitBtn = document.getElementById('kit-download-btn');
         if (CONFIG.KIT_URL && !CONFIG.KIT_URL.includes('[URL_DESCARGA')) {
           kitBtn.href = CONFIG.KIT_URL;
@@ -857,7 +904,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
           kitBtn.addEventListener('click', function (e) {
             if (CONFIG.KIT_URL.includes('[URL_DESCARGA')) {
               e.preventDefault();
-              alert('Falta configurar CONFIG.KIT_URL en index.html con el link real de descarga del Kit Nivel 0.');
+              alert('Falta configurar CONFIG.KIT_URL en index.html con el link real de descarga del Kit de Bienvenida.');
             }
           }, { once: true });
         }
@@ -872,7 +919,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
         updateReferralProgressUI(userData.referidos || 0, userData.estado);
       }
 
-      // 8. Consultar estado actualizado de referidos en Apps Script (GET)
+      // 9. Consultar estado actualizado de referidos en Apps Script (GET)
       async function refreshReferrals(code) {
         const msgEl = document.getElementById('refresh-status-msg');
         if (!CONFIG.APPS_SCRIPT_URL || CONFIG.APPS_SCRIPT_URL.includes('[URL_WEB_APP')) {
@@ -899,13 +946,15 @@ COMPROMISOS BASE EN DISCUSIÓN:
         }
       }
 
-      // 9. Enviar formulario
+      // 10. Enviar formulario
       async function handleFormSubmit(e) {
         e.preventDefault();
         const errorBox = document.getElementById('form-error');
         errorBox.classList.add('hidden');
 
         const nombre = document.getElementById('nombre').value.trim();
+        const wantWa = document.getElementById('canal_whatsapp').checked;
+        const wantEmail = document.getElementById('canal_email').checked;
         const whatsappRaw = document.getElementById('whatsapp').value.trim();
         const perfil = document.getElementById('perfil').value;
         const problema = document.getElementById('problema').value.trim();
@@ -916,9 +965,23 @@ COMPROMISOS BASE EN DISCUSIÓN:
           return showError('Ingresá tu nombre y apellido completo.');
         }
 
-        const waCheck = normalizeArgentineWhatsApp(whatsappRaw);
-        if (!waCheck.valid) {
-          return showError(waCheck.error);
+        // Validación de canal preferido (al menos uno obligatorio)
+        const canales = [];
+        if (wantWa) canales.push('WhatsApp');
+        if (wantEmail) canales.push('Email');
+        if (canales.length === 0) {
+          return showError('Elegí al menos un canal (WhatsApp o Email) para poder enviarte el Kit.');
+        }
+        const canalPreferido = canales.join(', ');
+
+        // Validación condicional de WhatsApp
+        let whatsappNorm = '';
+        if (wantWa || whatsappRaw !== '') {
+          const waCheck = normalizeArgentineWhatsApp(whatsappRaw);
+          if (!waCheck.valid) {
+            return showError(waCheck.error);
+          }
+          whatsappNorm = waCheck.normalized;
         }
 
         if (!perfil) {
@@ -929,15 +992,20 @@ COMPROMISOS BASE EN DISCUSIÓN:
           return showError('Contanos brevemente qué problema te gustaría ayudar a destrabar.');
         }
 
+        // Validación condicional de Email
+        if (wantEmail && !email) {
+          return showError('Ingresá tu email para poder enviarte el Kit por ese canal.');
+        }
         if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          return showError('El email ingresado no parece válido (podés dejarlo vacío, es opcional).');
+          return showError('El email ingresado no parece válido.');
         }
 
         setLoading(true);
 
         const payload = {
           nombre,
-          whatsapp: waCheck.normalized,
+          canal_preferido: canalPreferido,
+          whatsapp: whatsappNorm,
           perfil,
           problema,
           email,
@@ -956,6 +1024,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
               numero: 18,
               codigo: `${prefix}-18`,
               nombre,
+              canal_preferido: canalPreferido,
               referidos: 0,
               estado: CONFIG.GENTILICIO_BASE
             };
@@ -1004,8 +1073,12 @@ COMPROMISOS BASE EN DISCUSIÓN:
         spinner.classList.toggle('hidden', !isLoading);
       }
 
-      // 10. Eventos de UI
+      // 11. Eventos de UI
       function bindEvents() {
+        // Checkboxes de canal preferido
+        document.getElementById('canal_whatsapp').addEventListener('change', syncChannelRequirements);
+        document.getElementById('canal_email').addEventListener('change', syncChannelRequirements);
+
         // Preview en vivo de WhatsApp normalizado
         const waInput = document.getElementById('whatsapp');
         const waPreview = document.getElementById('wa-preview');
@@ -1057,6 +1130,7 @@ COMPROMISOS BASE EN DISCUSIÓN:
         document.getElementById('register-another-btn').addEventListener('click', () => {
           localStorage.removeItem(STORAGE_USER_KEY);
           document.getElementById('join-form').reset();
+          syncChannelRequirements();
           document.getElementById('wa-preview').classList.add('hidden');
           document.getElementById('thanks-card').classList.add('hidden');
           document.getElementById('form-card').classList.remove('hidden');
@@ -1083,8 +1157,9 @@ COMPROMISOS BASE EN DISCUSIÓN:
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
       }
 
-      // 11. Inicialización
+      // 12. Inicialización
       hydrateBrandVars();
+      syncChannelRequirements();
       captureReferrer();
       bindEvents();
 
